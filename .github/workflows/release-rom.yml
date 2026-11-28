@@ -29,16 +29,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout SuperRobinHoodNESSource
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout pds6502 assembler
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ap0ught/pds6502
           path: _pds6502
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -75,7 +75,7 @@ jobs:
           fi
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.tag.outputs.name }}
           name: Super Robin Hood rebuilt ROM (${{ steps.tag.outputs.name }})
